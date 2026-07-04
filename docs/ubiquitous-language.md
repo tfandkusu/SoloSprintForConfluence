@@ -8,7 +8,7 @@ This document lists the domain terms used in SoloSprintForTeamDocs.
 | --- | --- |
 | SoloSprintForTeamDocs | A personal task management tool that uses normal Team Docs documents for relative estimation, cycles, and velocity tracking. |
 | Team Docs document | The normal document used as the task management surface. In the current implementation, this is backed by a Confluence page. |
-| Confluence page | The external page read and updated by the application. It is identified by the configured `page` value. |
+| Confluence page | The external page read and updated by the application. It is identified by the configured page identifier. |
 | Document manager | An abstraction that reads sprint information from a document and overwrites the document with updated sprint information. |
 | Confluence document manager | A document manager implementation backed by the Confluence API. |
 
@@ -17,18 +17,18 @@ This document lists the domain terms used in SoloSprintForTeamDocs.
 | Term | Meaning |
 | --- | --- |
 | Sprint | A domain model that contains the sprint start day, task list, and point totals. |
-| Start day | The date when the sprint starts. It is stored as `start_day` in the sprint information block. |
+| Start day | The date when the sprint starts. |
 | Done point | The total points of tasks whose status is `DONE`. |
 | Remaining point | The total points of tasks whose status is not `DONE`. |
 | All point | The total points of all tasks in the sprint. |
-| Sprint information block | A leading Confluence code macro containing TOML sprint metadata such as `start_day`, `done_point`, `remaining_point`, and `all_point`. |
+| Sprint information block | A leading Confluence code macro containing sprint metadata such as start day and point totals. |
 
 ## Task
 
 | Term | Meaning |
 | --- | --- |
 | Task | A unit of work represented independently of the document format. |
-| Task number | The task identifier shown as `#7` in a heading or list output. New tasks use the configured `number` value. |
+| Task number | The task identifier shown as `#7` in a heading or list output. New tasks use the next configured task number. |
 | Title | The human-readable task name. |
 | Point | The relative estimate for a task. It is shown as `[3]` in a heading or list output and must be 1 or greater. |
 | Due date | The date by which a task is due. It is stored in a Confluence `time` element and shown as an ISO date in list output. |
@@ -64,9 +64,9 @@ This document lists the domain terms used in SoloSprintForTeamDocs.
 
 | Term | Meaning |
 | --- | --- |
-| `.ss4d.toml` | The runtime configuration file. |
-| `url` | The Confluence or Atlassian URL. |
-| `token` | The token used for Confluence authentication. |
-| `email` | The Atlassian account email address. |
-| `page` | The Confluence page ID used as the document backing store. |
-| `number` | The next task number to assign when creating a task. |
+| Runtime configuration file | The local file that stores the settings needed to run the command-line tool. |
+| Confluence URL | The Confluence or Atlassian URL. |
+| Authentication token | The token used for Confluence authentication. |
+| Atlassian account email | The email address used with the Atlassian account. |
+| Page identifier | The Confluence page identifier used as the document backing store. |
+| Next task number | The next task number to assign when creating a task. |
